@@ -6,6 +6,7 @@ class Menu extends Phaser.Scene
                 this.anims.createFromAseprite('sky');
                 this.load.aseprite('logo', '../assets/materials/backgrounds/scatepointLOGO.png', '../assets/materials/backgrounds/scatepointLOGO.json');
                 this.load.aseprite('button', '../assets/materials/other/baton.png', '../assets/materials/other/baton.json');
+                this.load.aseprite('button-pressed', '../assets/materials/other/batonACTIVE.png', '../assets/materials/other/batonACTIVE.json');
             }
     
             create ()
@@ -15,10 +16,36 @@ class Menu extends Phaser.Scene
                 let start = this.add.sprite(config.width / 2, config.height / 2, 'button').setScale(2, 2).setInteractive();
                 let settings = this.add.sprite(config.width / 2, config.height / 2 + 75, 'button').setScale(2, 2).setInteractive();
                 let exit = this.add.sprite(config.width / 2, config.height / 2 + 150, 'button').setScale(2, 2).setInteractive();
-                this.add.text(config.width / 2 + 5, config.height / 2, "Start Game", {fontSize: '20px'}).setOrigin(start.originX, start.originY)
-                this.add.text(config.width / 2 + 5, config.height / 2 + 75, "Settings", {fontSize: '20px'}).setOrigin(settings.originX, settings.originY)
-                this.add.text(config.width / 2 + 5, config.height / 2 + 150, "Exit", {fontSize: '20px'}).setOrigin(exit.originX, exit.originY)
-                console.log(start.originX)
+                let start_text = this.add.text(config.width / 2 + 5, config.height / 2, "Start Game", {fontSize: '20px'}).setOrigin(start.originX, start.originY)
+                let settings_text = this.add.text(config.width / 2 + 5, config.height / 2 + 75, "Settings", {fontSize: '20px'}).setOrigin(settings.originX, settings.originY)
+                let exit_text = this.add.text(config.width / 2 + 5, config.height / 2 + 150, "Exit", {fontSize: '20px'}).setOrigin(exit.originX, exit.originY);
+                start.on("pointerdown", () => {
+                    start.setTexture("button-pressed");
+                    start_text.setColor("black");
+                })
+                settings.on("pointerdown", () => {
+                    settings.setTexture("button-pressed");
+                    settings_text.setColor("black");
+                })
+                exit.on("pointerdown", () => {
+                    exit.setTexture("button-pressed");
+                    exit_text.setColor("black");
+                })
+                start.on("pointerup", () => {
+                    start.setTexture("button");
+                    start_text.setColor("white");
+                    window.location.href = "devtest.html"
+                })
+                settings.on("pointerup", () => {
+                    settings.setTexture("button");
+                    settings_text.setColor("white");
+                    alert("Work in progress!")
+                })
+                exit.on("pointerup", () => {
+                    exit.setTexture("button");
+                    exit_text.setColor("white");
+                    window.close();
+                })
             }
         }
     
