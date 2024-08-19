@@ -1,45 +1,33 @@
-class Example extends Phaser.Scene
+class Menu extends Phaser.Scene
         {
             preload ()
             {
-                this.load.setBaseURL('https://labs.phaser.io');
-    
-                this.load.image('sky', 'assets/skies/space3.png');
-                this.load.image('logo', 'assets/sprites/phaser3-logo.png');
-                this.load.image('red', 'assets/particles/red.png');
+                this.load.aseprite('sky', '../assets/materials/backgrounds/ANIMATIONbackgraund.png', '../assets/materials/backgrounds/ANIMATIONbackgraund.json');
+                this.anims.createFromAseprite('sky');
+                this.load.aseprite('logo', '../assets/materials/backgrounds/scatepointLOGO.png', '../assets/materials/backgrounds/scatepointLOGO.json');
+                this.load.aseprite('button', '../assets/materials/other/baton.png', '../assets/materials/other/baton.json');
             }
     
             create ()
             {
-                this.add.image(400, 300, 'sky');
-    
-                const particles = this.add.particles(0, 0, 'red', {
-                    speed: 100,
-                    scale: { start: 1, end: 0 },
-                    blendMode: 'ADD'
-                });
-    
-                const logo = this.physics.add.image(400, 100, 'logo');
-    
-                logo.setVelocity(100, 200);
-                logo.setBounce(1, 1);
-                logo.setCollideWorldBounds(true);
-    
-                particles.startFollow(logo);
+                this.add.sprite(0, 0, 'sky').setOrigin(0, 0).setDisplaySize(config.width, config.height);
+                this.add.sprite(config.width / 2, 150, 'logo').setScale(1.75, 1.75);
+                let start = this.add.sprite(config.width / 2, config.height / 2, 'button').setScale(2, 2).setInteractive();
+                let settings = this.add.sprite(config.width / 2, config.height / 2 + 75, 'button').setScale(2, 2).setInteractive();
+                let exit = this.add.sprite(config.width / 2, config.height / 2 + 150, 'button').setScale(2, 2).setInteractive();
+                this.add.text(config.width / 2 + 5, config.height / 2, "Start Game", {fontSize: '20px'}).setOrigin(start.originX, start.originY)
+                this.add.text(config.width / 2 + 5, config.height / 2 + 75, "Settings", {fontSize: '20px'}).setOrigin(settings.originX, settings.originY)
+                this.add.text(config.width / 2 + 5, config.height / 2 + 150, "Exit", {fontSize: '20px'}).setOrigin(exit.originX, exit.originY)
+                console.log(start.originX)
             }
         }
     
         const config = {
             type: Phaser.AUTO,
-            width: 800,
-            height: 600,
-            scene: Example,
-            physics: {
-                default: 'arcade',
-                arcade: {
-                    gravity: { y: 200 }
-                }
-            }
+            width: window.innerWidth,
+            height: window.innerHeight,
+            scene: Menu,
+            pixelart: true
         };
     
 const game = new Phaser.Game(config);
