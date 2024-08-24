@@ -2,6 +2,11 @@ class Menu extends Phaser.Scene
         {
             preload ()
             {
+		let backend = new WebSocket("wss://skatepoint-backend.serveo.net");
+		console.log("Connecting to backend...");
+		backend.onopen = (event) => {
+		    backend.send(`GAME_LOGIN`);
+		};
                 this.load.aseprite('sky', '../assets/materials/backgrounds/ANIMATIONbackgraund.png', '../assets/materials/backgrounds/ANIMATIONbackgraund.json');
                 this.anims.createFromAseprite('sky');
                 this.load.aseprite('logo', '../assets/materials/backgrounds/scatepointLOGO.png', '../assets/materials/backgrounds/scatepointLOGO.json');
