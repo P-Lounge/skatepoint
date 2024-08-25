@@ -16,7 +16,14 @@ class Menu extends Phaser.Scene
 		console.log("Connecting to backend...");
 		backend.onopen = (event) => {
 		    backend.send(`GAME_LOGIN ${userId}`);
+		    console.log("Connected to backend!");
 		};
+		backend.onclose = (event) => {
+		    backend = new WebSocket("wss://skatepoint-backend.serveo.net");
+		}
+		backend.onerror = (event) => {
+		    backend = new WebSocket("wss://skatepoint-backend.serveo.net");
+		}
                 this.add.sprite(0, 0, 'sky').setOrigin(0, 0).setDisplaySize(config.width, config.height);
                 this.add.sprite(config.width / 2, 150, 'logo').setScale(1.75, 1.75);
                 let start = this.add.sprite(config.width / 2, config.height / 2, 'button').setScale(2, 2).setInteractive();
