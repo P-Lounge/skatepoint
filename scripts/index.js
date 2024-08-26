@@ -2,6 +2,7 @@ class Menu extends Phaser.Scene
         {
             preload ()
             {
+        	if (window.Telegram.WebApp) window.Telegram.WebApp.expand();
                 this.load.aseprite('sky', '../assets/materials/backgrounds/ANIMATIONbackgraund.png', '../assets/materials/backgrounds/ANIMATIONbackgraund.json');
                 this.anims.createFromAseprite('sky');
                 this.load.aseprite('logo', '../assets/materials/backgrounds/scatepointLOGO.png', '../assets/materials/backgrounds/scatepointLOGO.json');
@@ -19,7 +20,9 @@ class Menu extends Phaser.Scene
                 let start_text = this.add.text(config.width / 2 + 5, config.height / 2, "Start Game", {fontSize: '20px'}).setOrigin(start.originX, start.originY)
                 let settings_text = this.add.text(config.width / 2 + 5, config.height / 2 + 75, "Settings", {fontSize: '20px'}).setOrigin(settings.originX, settings.originY)
                 let exit_text = this.add.text(config.width / 2 + 5, config.height / 2 + 150, "Exit", {fontSize: '20px'}).setOrigin(exit.originX, exit.originY);
-                let user_text = this.add.text(config.width / 2 + 5, config.height / 2 + 250, `Logged in as: ${window.Telegram.WebApp.initDataUnsafe.user.username}`, {fontSize: '20px'}).setOrigin(exit.originX, exit.originY);
+                if (window.Telegram.WebApp) {
+            	    let user_text = this.add.text(config.width / 2 + 5, config.height / 2 + 250, `Logged in as: ${window.Telegram.WebApp.initDataUnsafe.user.username}`, {fontSize: '20px'}).setOrigin(exit.originX, exit.originY);
+                }
                 start.on("pointerdown", () => {
                     start.setTexture("button-pressed");
                     start_text.setColor("black");
@@ -45,7 +48,8 @@ class Menu extends Phaser.Scene
                 exit.on("pointerup", () => {
                     exit.setTexture("button");
                     exit_text.setColor("white");
-                    window.close();
+                    if (window.Telegram.WebApp) window.Telegram.WebApp.close();
+                    else window.close();
                 })
             }
         }
