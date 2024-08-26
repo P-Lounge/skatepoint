@@ -43,7 +43,7 @@ class Menu extends Phaser.Scene
                 settings.on("pointerup", () => {
                     settings.setTexture("button");
                     settings_text.setColor("white");
-                    alert("Work in progress!")
+                    window.location.href = "settings.html";
                 })
                 exit.on("pointerup", () => {
                     exit.setTexture("button");
