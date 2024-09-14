@@ -11,6 +11,14 @@ class Stage extends Phaser.Scene
         	    this.load.aseprite('sky', '../assets/materials/backgrounds/backgraundNIGHT.png', '../assets/materials/backgrounds/backgraundNIGHT.json');
         	    break;
         	}
+        	this.load.aseprite('sky', '../assets/materials/backgrounds/backgraundNIGHT.png', '../assets/materials/backgrounds/backgraundNIGHT.json');
+        	this.load.aseprite('player', '../assets/materials/backgrounds/backgraundNIGHT.png', '../assets/materials/backgrounds/backgraundNIGHT.json');
+        	this.load.aseprite('ground', '../assets/materials/backgrounds/backgraundNIGHT.png', '../assets/materials/backgrounds/backgraundNIGHT.json')
+        	this.load.aseprite('sky', '../assets/materials/backgrounds/backgraundNIGHT.png', '../assets/materials/backgrounds/backgraundNIGHT.json');
+        	this.load.aseprite('sky', '../assets/materials/backgrounds/backgraundNIGHT.png', '../assets/materials/backgrounds/backgraundNIGHT.json');
+        	this.load.aseprite('sky', '../assets/materials/backgrounds/backgraundNIGHT.png', '../assets/materials/backgrounds/backgraundNIGHT.json');
+        	this.load.aseprite('sky', '../assets/materials/backgrounds/backgraundNIGHT.png', '../assets/materials/backgrounds/backgraundNIGHT.json');
+        	this.load.aseprite('sky', '../assets/materials/backgrounds/backgraundNIGHT.png', '../assets/materials/backgrounds/backgraundNIGHT.json');
         	if (window.Telegram.WebApp) window.Telegram.WebApp.expand();
                 this.anims.createFromAseprite('sky');
                 this.load.aseprite('button', '../assets/materials/other/baton.png', '../assets/materials/other/baton.json');
