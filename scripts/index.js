@@ -15,21 +15,21 @@ class Menu extends Phaser.Scene
                 this.add.sprite(0, 0, 'sky').setOrigin(0, 0).setDisplaySize(config.width, config.height);
                 this.add.sprite(config.width / 2, 150, 'logo').setScale(1.75, 1.75);
                 let start = this.add.sprite(config.width / 2, config.height / 2, 'button').setScale(2, 2).setInteractive();
-                let settings = this.add.sprite(config.width / 2, config.height / 2 + 75, 'button').setScale(2, 2).setInteractive();
+                let stats = this.add.sprite(config.width / 2, config.height / 2 + 75, 'button').setScale(2, 2).setInteractive();
                 let exit = this.add.sprite(config.width / 2, config.height / 2 + 150, 'button').setScale(2, 2).setInteractive();
                 let start_text = this.add.text(config.width / 2 + 5, config.height / 2, "Start Game", {fontSize: '20px'}).setOrigin(start.originX, start.originY)
-                let settings_text = this.add.text(config.width / 2 + 5, config.height / 2 + 75, "Settings", {fontSize: '20px'}).setOrigin(settings.originX, settings.originY)
+                let stats_text = this.add.text(config.width / 2 + 5, config.height / 2 + 75, "Stats", {fontSize: '20px'}).setOrigin(stats.originX, stats.originY)
                 let exit_text = this.add.text(config.width / 2 + 5, config.height / 2 + 150, "Exit", {fontSize: '20px'}).setOrigin(exit.originX, exit.originY);
-                if (window.Telegram.WebApp) {
+                if (window.Telegram.WebApp.initDataUnsafe.user !== undefined) {
             	    let user_text = this.add.text(config.width / 2 + 5, config.height / 2 + 250, `Logged in as: ${window.Telegram.WebApp.initDataUnsafe.user.username}`, {fontSize: '20px'}).setOrigin(exit.originX, exit.originY);
                 }
                 start.on("pointerdown", () => {
                     start.setTexture("button-pressed");
                     start_text.setColor("black");
                 })
-                settings.on("pointerdown", () => {
-                    settings.setTexture("button-pressed");
-                    settings_text.setColor("black");
+                stats.on("pointerdown", () => {
+                    stats.setTexture("button-pressed");
+                    stats_text.setColor("black");
                 })
                 exit.on("pointerdown", () => {
                     exit.setTexture("button-pressed");
@@ -40,10 +40,10 @@ class Menu extends Phaser.Scene
                     start_text.setColor("white");
                     window.location.href = "stage.html"
                 })
-                settings.on("pointerup", () => {
-                    settings.setTexture("button");
-                    settings_text.setColor("white");
-                    window.location.href = "settings.html";
+                stats.on("pointerup", () => {
+                    stats.setTexture("button");
+                    stats_text.setColor("white");
+                    window.location.href = "stats.html";
                 })
                 exit.on("pointerup", () => {
                     exit.setTexture("button");
