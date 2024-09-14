@@ -38,7 +38,7 @@ class Menu extends Phaser.Scene
                 start.on("pointerup", () => {
                     start.setTexture("button");
                     start_text.setColor("white");
-                    window.location.href = "devtest.html"
+                    window.location.href = "stage.html"
                 })
                 settings.on("pointerup", () => {
                     settings.setTexture("button");
