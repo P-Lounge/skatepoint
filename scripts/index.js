@@ -1,54 +1,11 @@
-class Menu extends Phaser.Scene
-        {
-            preload ()
-            {
-        	if (window.Telegram.WebApp) window.Telegram.WebApp.expand();
-                this.load.aseprite('sky', '../assets/materials/backgrounds/ANIMATIONbackgraund.png', '../assets/materials/backgrounds/ANIMATIONbackgraund.json');
-                this.anims.createFromAseprite('sky');
-                this.load.aseprite('logo', '../assets/materials/backgrounds/scatepointLOGO.png', '../assets/materials/backgrounds/scatepointLOGO.json');
-                this.load.aseprite('button', '../assets/materials/ui/baton.png', '../assets/materials/ui/baton.json');
-                this.load.aseprite('button-pressed', '../assets/materials/ui/batonACTIVE.png', '../assets/materials/ui/batonACTIVE.json');
-            }
-    
-            create ()
-            {
-                this.add.sprite(0, 0, 'sky').setOrigin(0, 0);
-                this.add.sprite(config.width / 2, 150, 'logo').setScale(1.75, 1.75);
-                let start = this.add.sprite(config.width / 2, config.height / 2 + 75, 'button').setScale(2, 2).setInteractive();
-                let exit = this.add.sprite(config.width / 2, config.height / 2 + 150, 'button').setScale(2, 2).setInteractive();
-                let start_text = this.add.text(config.width / 2 + 5, config.height / 2 + 75, "Start Game", {fontSize: '20px'}).setOrigin(start.originX, start.originY)
-                let exit_text = this.add.text(config.width / 2 + 5, config.height / 2 + 150, "Exit", {fontSize: '20px'}).setOrigin(exit.originX, exit.originY);
-                if (window.Telegram.WebApp.initDataUnsafe.user !== undefined) {
-            	    let user_text = this.add.text(config.width / 2 + 5, config.height / 2 + 250, `Logged in as: ${window.Telegram.WebApp.initDataUnsafe.user.username}`, {fontSize: '20px'}).setOrigin(exit.originX, exit.originY);
-                }
-                start.on("pointerdown", () => {
-                    start.setTexture("button-pressed");
-                    start_text.setColor("black");
-                })
-                exit.on("pointerdown", () => {
-                    exit.setTexture("button-pressed");
-                    exit_text.setColor("black");
-                })
-                start.on("pointerup", () => {
-                    start.setTexture("button");
-                    start_text.setColor("white");
-                    window.location.href = "stage.html"
-                });
-                exit.on("pointerup", () => {
-                    exit.setTexture("button");
-                    exit_text.setColor("white");
-                    if (window.Telegram.WebApp) window.Telegram.WebApp.close();
-                    else window.close();
-                })
-            }
-        }
-    
-        const config = {
-            type: Phaser.AUTO,
-            width: window.innerWidth,
-            height: window.innerHeight,
-            scene: Menu,
-            pixelart: true
-        };
-    
-const game = new Phaser.Game(config);
+import gameConfig from "./config.js";
+
+let game;
+
+function newGame() {
+  if (game) return;
+  game = new Phaser.Game(gameConfig);
+  game.scene.switch("menu");
+}
+
+newGame();
