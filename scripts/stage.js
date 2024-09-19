@@ -1,3 +1,5 @@
+let player;
+
 class Stage extends Phaser.Scene
         {
             preload ()
@@ -40,10 +42,19 @@ class Stage extends Phaser.Scene
                 });
                 let ground = this.physics.add.staticGroup();
                 ground.create(0, config.height, 'ground').setScale(2, 1).refreshBody();
-                let player = this.physics.add.sprite(100, 450, 'cat').setScale(0.75, 1).refreshBody();
+                player = this.physics.add.sprite(100, 450, 'cat').setScale(0.75, 1).refreshBody();
                 player.setBounce(0.2);
                 player.setCollideWorldBounds(true);
                 this.physics.add.collider(player, ground);
+            }
+            
+            update() {
+                player.setVelocityX(50);
+                let cursors = this.input.keyboard.createCursorKeys();
+                if (cursors.up.isDown && player.body.touching.down)
+                {
+                    player.setVelocityY(-200);
+                }
             }
         }
     
