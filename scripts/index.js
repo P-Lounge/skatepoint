@@ -6,13 +6,13 @@ class Menu extends Phaser.Scene
                 this.load.aseprite('sky', '../assets/materials/backgrounds/ANIMATIONbackgraund.png', '../assets/materials/backgrounds/ANIMATIONbackgraund.json');
                 this.anims.createFromAseprite('sky');
                 this.load.aseprite('logo', '../assets/materials/backgrounds/scatepointLOGO.png', '../assets/materials/backgrounds/scatepointLOGO.json');
-                this.load.aseprite('button', '../assets/materials/other/baton.png', '../assets/materials/other/baton.json');
-                this.load.aseprite('button-pressed', '../assets/materials/other/batonACTIVE.png', '../assets/materials/other/batonACTIVE.json');
+                this.load.aseprite('button', '../assets/materials/ui/baton.png', '../assets/materials/ui/baton.json');
+                this.load.aseprite('button-pressed', '../assets/materials/ui/batonACTIVE.png', '../assets/materials/ui/batonACTIVE.json');
             }
     
             create ()
             {
-                this.add.sprite(0, 0, 'sky').setOrigin(0, 0).setDisplaySize(config.width, config.height);
+                this.add.sprite(0, 0, 'sky').setOrigin(0, 0);
                 this.add.sprite(config.width / 2, 150, 'logo').setScale(1.75, 1.75);
                 let start = this.add.sprite(config.width / 2, config.height / 2 + 75, 'button').setScale(2, 2).setInteractive();
                 let exit = this.add.sprite(config.width / 2, config.height / 2 + 150, 'button').setScale(2, 2).setInteractive();
